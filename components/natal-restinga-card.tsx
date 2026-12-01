@@ -10,12 +10,20 @@ import { toast } from 'sonner'
 // Mesmo layout do card da UCERGS (components/ucergs-fundraising-card.tsx).
 // Para atualizar o valor arrecadado, altere só ARRECADADO: a barra e a
 // porcentagem se recalculam sozinhas.
-const ARRECADADO = 315
+const ARRECADADO = 540.53
 const META = 4000
 const CNPJ = '92.858.000/0034-03'
 
-const formatBRL = (valor: number) =>
-  valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+// Valores redondos aparecem sem centavos (R$ 4.000); os outros com (R$ 540,53).
+const formatBRL = (valor: number) => {
+  const casas = Number.isInteger(Math.round(valor * 100) / 100) ? 0 : 2
+  return valor.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: casas,
+    maximumFractionDigits: casas,
+  })
+}
 
 export function NatalRestingaCard() {
   const [copiado, setCopiado] = useState(false)
