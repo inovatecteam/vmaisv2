@@ -19,7 +19,7 @@ import { WhatsAppConfirmModal } from '@/components/whatsapp-confirm-modal'
 import { sendContactEmail } from '@/lib/api'
 import Footer from '@/components/layout/footer'
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
-import { formatLocalizacao } from '@/lib/utils'
+import { formatLocalizacao, ongPhotoUrl, sortOngsWithPhotoFirst } from '@/lib/utils'
 import { NatalRestingaCard } from '@/components/natal-restinga-card'
 
 type OportunidadesClientProps = {
@@ -29,8 +29,9 @@ type OportunidadesClientProps = {
 const POST_AUTH_ONG_KEY = 'post-auth-ong-id'
 
 export function OportunidadesClient({ initialOngs }: OportunidadesClientProps) {
-  const [ongs] = useState<ONG[]>(initialOngs)
-  const [filteredOngs, setFilteredOngs] = useState<ONG[]>(initialOngs)
+  // created_at desc vem do servidor; aqui só separamos quem tem foto.
+  const [ongs] = useState<ONG[]>(() => sortOngsWithPhotoFirst(initialOngs))
+  const [filteredOngs, setFilteredOngs] = useState<ONG[]>(() => sortOngsWithPhotoFirst(initialOngs))
   const [selectedOng, setSelectedOng] = useState<ONG | null>(null)
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [showWhatsappConfirmModal, setShowWhatsappConfirmModal] = useState(false)
@@ -78,7 +79,7 @@ export function OportunidadesClient({ initialOngs }: OportunidadesClientProps) {
       }
     }
 
-    setFilteredOngs(filtered)
+    setFilteredOngs(sortOngsWithPhotoFirst(filtered))
     setCurrentPage(1)
   }, [ongs, searchTerm, selectedTipo, selectedLocalizacaoTipo])
 
@@ -296,17 +297,20 @@ export function OportunidadesClient({ initialOngs }: OportunidadesClientProps) {
                   onClick={() => handleOngClick(ong)}
                 >
                   <div className="h-48 bg-gradient-to-br from-primary/10 to-primary/5 relative overflow-hidden">
-                    {ong.thumbnail_url ? (
-                      <img
-                        src={ong.thumbnail_url}
-                        alt={ong.nome}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Heart className="h-16 w-16 text-primary/30 fill-current" />
-                      </div>
-                    )}
+                    {(() => {
+                      const photo = ongPhotoUrl(ong.thumbnail_url)
+                      return photo ? (
+                        <img
+                          src={photo}
+                          alt={ong.nome}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Heart className="h-16 w-16 text-primary/30 fill-current" />
+                        </div>
+                      )
+                    })()}
                   </div>
 
                   <CardHeader>
@@ -424,17 +428,20 @@ export function OportunidadesClient({ initialOngs }: OportunidadesClientProps) {
               <div className="p-6 pb-0">
                 <div className="flex flex-col lg:flex-row gap-6 mb-6">
                   <div className="flex-shrink-0 w-full lg:w-64 h-48 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl overflow-hidden">
-                    {selectedOng.thumbnail_url ? (
-                      <img
-                        src={selectedOng.thumbnail_url}
-                        alt={selectedOng.nome}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Heart className="h-16 w-16 text-primary/30 fill-current" />
-                      </div>
-                    )}
+                    {(() => {
+                      const photo = ongPhotoUrl(selectedOng.thumbnail_url)
+                      return photo ? (
+                        <img
+                          src={photo}
+                          alt={selectedOng.nome}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Heart className="h-16 w-16 text-primary/30 fill-current" />
+                        </div>
+                      )
+                    })()}
                   </div>
 
                   <div className="flex-1 space-y-3">
