@@ -4,13 +4,15 @@ import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Gift, Heart, Copy, Check, Sparkles, Target } from 'lucide-react'
+import { Gift, Heart, Copy, Check, Sparkles, CheckCircle } from 'lucide-react'
 import { toast } from 'sonner'
 
 // Mesmo layout do card da UCERGS (components/ucergs-fundraising-card.tsx).
-// Para atualizar o valor arrecadado, altere só ARRECADADO: a barra e a
-// porcentagem se recalculam sozinhas.
-const ARRECADADO = 540.53
+// A meta de Natal foi concluída. O acompanhamento anterior estava em
+// R$ 540,53; sem um total informado acima da meta, o valor exibido é a
+// própria meta, para a barra e a porcentagem ficarem em 100%.
+// Se o total final for outro, altere só ARRECADADO.
+const ARRECADADO = 4000
 const META = 4000
 const CNPJ = '92.858.000/0034-03'
 
@@ -95,13 +97,13 @@ export function NatalRestingaCard() {
               Natal no Centro Social Aparecida Restinga
             </CardTitle>
             <Badge className="bg-green-100 text-green-700 mt-2 text-xs border border-green-200 flex items-center gap-1.5 w-fit">
-              <Heart className="h-3 w-3" />
-               Arrecadação Aberta!
+              <CheckCircle className="h-3 w-3" />
+               Meta de Natal concluída!
             </Badge>
           </div>
         </div>
         <CardDescription className="text-gray-700 text-sm leading-relaxed">
-          🎄 Vamos levar um Natal especial para as mais de 230 crianças e jovens atendidos diariamente pelo Centro Social Aparecida Restinga. Cada doação faz a diferença!
+          🎄 Meta de Natal concluída! Obrigado a quem ajudou a levar um Natal especial para as mais de 230 crianças e jovens atendidos diariamente pelo Centro Social Aparecida Restinga.
         </CardDescription>
       </CardHeader>
 
@@ -110,8 +112,8 @@ export function NatalRestingaCard() {
         <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-2">
-              <Target className="h-5 w-5 text-green-600" />
-              <span className="text-lg font-semibold text-green-700">Meta: {formatBRL(META)} 🎁</span>
+              <CheckCircle className="h-5 w-5 text-green-600" />
+              <span className="text-lg font-semibold text-green-700">Meta de Natal concluída! 🎁</span>
             </div>
             <Badge variant="secondary" className="bg-green-100 text-green-700">
               <Sparkles className="h-3 w-3 mr-1" />
@@ -163,7 +165,7 @@ export function NatalRestingaCard() {
             <p className="text-xs text-green-600 text-center font-medium">
               {faltam > 0
                 ? `✨ Faltam ${formatBRL(faltam)} para a meta! ✨`
-                : '✨ Meta atingida! Obrigado a todos! ✨'}
+                : '✨ Meta de Natal concluída! Obrigado a todos! ✨'}
             </p>
           </div>
         </div>
@@ -204,7 +206,7 @@ export function NatalRestingaCard() {
         {/* Informações adicionais */}
         <div className="text-center pt-3 border-t border-gray-200/50">
           <p className="text-xs text-gray-500">
-            🎄 Obrigado por fazer parte desse Natal • Juntos transformamos vidas
+            🎄 Obrigado por fazer parte dessa conquista • Juntos transformamos vidas
           </p>
         </div>
       </CardContent>
