@@ -1,11 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Gift, Heart, Copy, Check, Sparkles, CheckCircle } from 'lucide-react'
-import { toast } from 'sonner'
+import { Gift, Heart, Sparkles, CheckCircle } from 'lucide-react'
 
 // Mesmo layout do card da UCERGS (components/ucergs-fundraising-card.tsx).
 // A meta de Natal foi concluída. O acompanhamento anterior estava em
@@ -14,7 +11,6 @@ import { toast } from 'sonner'
 // Se o total final for outro, altere só ARRECADADO.
 const ARRECADADO = 4000
 const META = 4000
-const CNPJ = '92.858.000/0034-03'
 
 // Valores redondos aparecem sem centavos (R$ 4.000); os outros com (R$ 540,53).
 const formatBRL = (valor: number) => {
@@ -28,20 +24,8 @@ const formatBRL = (valor: number) => {
 }
 
 export function NatalRestingaCard() {
-  const [copiado, setCopiado] = useState(false)
   const porcentagem = Math.round((ARRECADADO / META) * 100)
   const faltam = Math.max(0, META - ARRECADADO)
-
-  const copiarCnpj = async () => {
-    try {
-      await navigator.clipboard.writeText(CNPJ.replace(/\D/g, ''))
-      setCopiado(true)
-      toast.success('CNPJ copiado! Cole no app do seu banco para doar.')
-      setTimeout(() => setCopiado(false), 2500)
-    } catch {
-      toast.error('Não foi possível copiar. Copie o CNPJ manualmente.')
-    }
-  }
 
   return (
     <>
@@ -86,7 +70,7 @@ export function NatalRestingaCard() {
           }
         }
       `}</style>
-    <Card className="rounded-2xl shadow-lg border border-gray-200 bg-gradient-to-br from-yellow-50/80 to-orange-50/80 hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+    <Card className="self-start rounded-2xl shadow-lg border border-gray-200 bg-gradient-to-br from-yellow-50/80 to-orange-50/80 hover:shadow-xl transition-all duration-300 flex flex-col">
       <CardHeader className="pb-4">
         <div className="flex items-center space-x-3 mb-3">
           <div className="p-3 bg-yellow-100 backdrop-blur-sm rounded-xl">
@@ -107,7 +91,7 @@ export function NatalRestingaCard() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-6 flex flex-col flex-1">
+      <CardContent className="flex flex-col gap-6">
         {/* Meta de arrecadação */}
         <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
           <div className="flex items-center justify-between mb-4">
@@ -180,30 +164,8 @@ export function NatalRestingaCard() {
             <p className="text-sm text-gray-600 leading-relaxed">
             O Centro Social Aparecida Restinga é uma iniciativa que atende crianças, adolescentes, adultos e pessoas idosas em situação de vulnerabilidade social, promovendo acolhimento, educação e cidadania.</p>
           </div>
-          <div>
-            <h3 className="font-semibold text-gray-800 mb-2 flex items-center">
-              <Gift className="h-4 w-4 text-primary mr-2" />
-              Como doar
-            </h3>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              CNPJ para doação: <span className="font-semibold text-gray-900 select-all">{CNPJ}</span>
-            </p>
-          </div>
         </div>
 
-        {/* Botão de doação */}
-        <div className="mt-auto">
-          <Button
-            type="button"
-            onClick={copiarCnpj}
-            className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-medium rounded-xl py-4 text-md shadow-lg flex items-center justify-center gap-2 border-0 transition-all duration-300"
-          >
-            {copiado ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
-            {copiado ? 'CNPJ Copiado!' : 'Copiar CNPJ para Doar'}
-          </Button>
-        </div>
-
-        {/* Informações adicionais */}
         <div className="text-center pt-3 border-t border-gray-200/50">
           <p className="text-xs text-gray-500">
             🎄 Obrigado por fazer parte dessa conquista • Juntos transformamos vidas
